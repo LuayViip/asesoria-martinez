@@ -6,4 +6,4 @@ Stack: Astro · CSS vanilla · pnpm
 
 Diseño y desarrollo: Luay
 
-Demo: <vercel-url>
+Demo: https://asesoria-martinez.vercel.app
