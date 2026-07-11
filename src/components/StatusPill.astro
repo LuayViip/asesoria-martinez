@@ -1,0 +1,40 @@
+---
+// Reusable credential stamp: small bordered tag, mono lowercase text
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<span class="status-pill">
+  <span class="status-pill__mark" aria-hidden="true">✓</span>
+  <span class="status-pill__text">{text}</span>
+</span>
+
+<style>
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .status-pill__mark {
+    font-size: 11px;
+    line-height: 1;
+    color: var(--color-green);
+    flex-shrink: 0;
+  }
+
+  .status-pill__text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+    color: var(--color-ink);
+  }
+</style>

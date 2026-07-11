@@ -1,0 +1,142 @@
+---
+// Section 02 — servicios: full-width rows, no cards
+import SectionMarker from './SectionMarker.astro';
+
+const servicios = [
+  {
+    index: '2.1',
+    name: 'Fiscal',
+    description: 'Declaraciones e IVA gestionados con precisión y sin sobresaltos.',
+  },
+  {
+    index: '2.2',
+    name: 'Laboral',
+    description: 'Nóminas, contratos y altas laborales al día, siempre.',
+  },
+  {
+    index: '2.3',
+    name: 'Contable',
+    description: 'Libros y estados financieros claros, actualizados en tiempo real.',
+  },
+  {
+    index: '2.4',
+    name: 'Autónomos',
+    description: 'Alta, gestión fiscal y trámites para el trabajador independiente.',
+  },
+];
+---
+
+<section id="servicios" class="servicios section-grid" aria-labelledby="servicios-heading">
+  <aside class="servicios__aside">
+    <SectionMarker index="02" label="servicios" id="servicios-heading" />
+  </aside>
+
+  <div class="servicios__content">
+    <ul class="servicios__list">
+      {servicios.map((servicio) => (
+        <li class="servicios__row">
+          <div class="servicios__main">
+            <span class="servicios__index num" aria-hidden="true">{servicio.index}</span>
+            <div>
+              <h3 class="servicios__name">{servicio.name}</h3>
+              <p class="servicios__description">{servicio.description}</p>
+            </div>
+          </div>
+          <a href="#contacto" class="servicios__link">consultar</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .servicios {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .servicios__aside {
+    padding: 40px 24px 40px 40px;
+  }
+
+  .servicios__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .servicios__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 40px;
+    border-bottom: 1px solid var(--color-hairline);
+    transition: background-color 200ms ease;
+  }
+
+  .servicios__row:last-child {
+    border-bottom: none;
+  }
+
+  .servicios__row:hover {
+    background: var(--color-surface);
+  }
+
+  .servicios__main {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .servicios__index {
+    font-size: 13px;
+    color: var(--color-green);
+    flex-shrink: 0;
+  }
+
+  .servicios__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 32px;
+    color: var(--color-ink);
+  }
+
+  .servicios__description {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--color-muted);
+  }
+
+  .servicios__link {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: lowercase;
+    color: var(--color-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .servicios__row:hover .servicios__link {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 767px) {
+    .servicios__aside {
+      padding: 32px 20px 0;
+    }
+
+    .servicios__row {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 32px 20px;
+      gap: 16px;
+    }
+
+    .servicios__main {
+      gap: 16px;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,239 @@
+---
+// Section 05 — contacto: form + contact details panel
+import SectionMarker from './SectionMarker.astro';
+import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from '../lib/constants';
+---
+
+<section id="contacto" class="contacto section-grid" aria-labelledby="contacto-heading">
+  <aside class="contacto__aside">
+    <SectionMarker index="05" label="contacto" id="contacto-heading" />
+  </aside>
+
+  <div class="contacto__content">
+    <form class="contacto__form" id="contacto-form" method="POST" action="#contacto">
+      <div class="contacto__field">
+        <label for="nombre">nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="introduzca su nombre..." />
+      </div>
+
+      <div class="contacto__field">
+        <label for="correo">correo</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required placeholder="email@ejemplo.com" />
+      </div>
+
+      <div class="contacto__field">
+        <label for="telefono">teléfono</label>
+        <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000" />
+      </div>
+
+      <div class="contacto__field">
+        <label for="asunto">asunto</label>
+        <select id="asunto" name="asunto">
+          <option value="fiscal">Fiscal</option>
+          <option value="laboral">Laboral</option>
+          <option value="contable">Contable</option>
+          <option value="autonomos">Autónomos</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="contacto__field">
+        <label for="mensaje">mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" required placeholder="describa brevemente su necesidad..."></textarea>
+      </div>
+
+      <button type="submit" class="contacto__submit">Enviar consulta <span aria-hidden="true">→</span></button>
+    </form>
+
+    <div class="contacto__success" id="contacto-success" role="status" aria-live="polite" tabindex="-1" hidden>
+      <p><span class="marker__prefix" aria-hidden="true">§ ok —</span> mensaje recibido</p>
+      <p class="contacto__success-note">Gracias por escribirnos. Le responderemos en menos de 24h. (formulario de demostración — sin envío real)</p>
+    </div>
+
+    <div class="contacto__info">
+      <address class="contacto__panel">
+        <div class="contacto__row">
+          <span class="contacto__row-label">teléfono</span>
+          <a href={CONTACT_PHONE_HREF} class="num">{CONTACT_PHONE}</a>
+        </div>
+        <div class="contacto__row">
+          <span class="contacto__row-label">email</span>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </div>
+        <div class="contacto__row">
+          <span class="contacto__row-label">horario</span>
+          <span>l–v, <span class="num">09:00</span>–<span class="num">18:00</span></span>
+        </div>
+      </address>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto__aside {
+    padding: 40px 24px 40px 40px;
+  }
+
+  .contacto__content {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .contacto__form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .contacto__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contacto__field label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: lowercase;
+    color: var(--color-green);
+  }
+
+  .contacto__field input,
+  .contacto__field select,
+  .contacto__field textarea {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--color-ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-ink);
+    border-radius: 0;
+    padding: 8px 0;
+    resize: none;
+  }
+
+  .contacto__field input::placeholder,
+  .contacto__field textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 0.7;
+  }
+
+  .contacto__submit {
+    align-self: flex-start;
+    margin-top: 8px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--color-green);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-thickness 150ms ease;
+  }
+
+  .contacto__submit:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .contacto__success {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contacto__success[hidden] {
+    display: none;
+  }
+
+  .contacto__success p {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-ink);
+  }
+
+  .contacto__success-note {
+    font-size: 13px !important;
+    color: var(--color-muted) !important;
+    line-height: 1.6;
+  }
+
+  .contacto__panel {
+    font-style: normal;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contacto__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-hairline);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-ink);
+  }
+
+  .contacto__row:last-child {
+    border-bottom: none;
+  }
+
+  .contacto__row a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .contacto__row a:hover {
+    color: var(--color-green);
+  }
+
+  .contacto__row-label {
+    color: var(--color-muted);
+    text-transform: lowercase;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 767px) {
+    .contacto__aside {
+      padding: 32px 20px 0;
+    }
+
+    .contacto__content {
+      padding: 32px 20px;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contacto-form');
+  const success = document.querySelector<HTMLElement>('#contacto-success');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    form.hidden = true;
+    if (success) {
+      success.hidden = false;
+      success.focus();
+    }
+    form.reset();
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalSection from '../components/LegalSection.astro';
+---
+
+<LegalLayout
+  title="Política de Cookies — Asesoría Martínez"
+  description="Política de cookies del proyecto de demostración Asesoría Martínez: este sitio no utiliza cookies de ningún tipo."
+  path="/politica-cookies"
+  pageTitle="Política de Cookies"
+  intro="Este sitio es una demo de diseño y desarrollo. Aquí explicamos, sin rodeos, el uso que hacemos de las cookies."
+>
+  <LegalSection index="a.1" label="uso" heading="Uso de Cookies en Este Sitio">
+    <p>
+      Este sitio no utiliza cookies de ningún tipo: ni técnicas, ni de personalización, ni analíticas,
+      ni publicitarias. No se almacena ninguna información en el navegador del visitante.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.2" label="terceros" heading="Cookies de Terceros">
+    <p>
+      No se cargan recursos de terceros que puedan instalar cookies. Las tipografías utilizadas están
+      autoalojadas en este mismo dominio, por lo que tampoco se realizan peticiones a servicios externos
+      de fuentes.
+    </p>
+  </LegalSection>
+</LegalLayout>

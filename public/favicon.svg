@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <style>
+        .ink { fill: #16181A; }
+        .green { fill: #0D9663; }
+        @media (prefers-color-scheme: dark) {
+            .ink { fill: #FAFAFB; }
+        }
+    </style>
+    <rect class="green" x="4" y="7" width="24" height="3" />
+    <rect class="ink" x="4" y="14.5" width="24" height="3" />
+    <rect class="ink" x="4" y="22" width="16" height="3" />
+</svg>

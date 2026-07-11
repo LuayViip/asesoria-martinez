@@ -1,0 +1,118 @@
+---
+// Section 01 — hero: headline, ledger panel, primary CTA
+import SectionMarker from './SectionMarker.astro';
+---
+
+<section id="presentacion" class="hero section-grid" aria-labelledby="hero-heading">
+  <aside class="hero__aside">
+    <SectionMarker index="01" label="presentación" level="p" />
+  </aside>
+
+  <div class="hero__content">
+    <h1 id="hero-heading" class="hero__headline">
+      Las cuentas claras<br />
+      <em class="hero__subheadline">y el café, con calma.</em>
+    </h1>
+
+    <div class="hero__panel">
+      <p><span class="hero__panel-mark" aria-hidden="true">§</span><span class="hero__panel-text">fiscal — declaraciones sin sobresaltos</span></p>
+      <p><span class="hero__panel-mark" aria-hidden="true">§</span><span class="hero__panel-text">laboral — nóminas y contratos al día</span></p>
+      <p><span class="hero__panel-mark" aria-hidden="true">§</span><span class="hero__panel-text">contable — sus libros, impecables</span></p>
+    </div>
+
+    <a href="#contacto" class="hero__cta">Solicitar consulta <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    border-bottom: 1px solid var(--color-hairline);
+    padding: 64px 40px 96px;
+  }
+
+  .hero__aside {
+    padding-right: 24px;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 720px;
+  }
+
+  .hero__headline {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(44px, 8vw, 88px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .hero__subheadline {
+    display: inline-block;
+    margin-top: 8px;
+    font-style: italic;
+    font-size: clamp(22px, 4vw, 28px);
+    color: var(--color-muted);
+  }
+
+  .hero__panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    padding: 24px;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero__panel p {
+    margin: 0;
+    display: flex;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-ink);
+  }
+
+  .hero__panel-mark {
+    color: var(--color-green);
+    flex-shrink: 0;
+  }
+
+  .hero__panel-text {
+    min-width: 0;
+  }
+
+  .hero__cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--color-green);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-thickness 150ms ease;
+  }
+
+  .hero__cta:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      padding: 40px 20px 64px;
+    }
+
+    .hero__aside {
+      padding-right: 0;
+      margin-bottom: 24px;
+    }
+  }
+</style>

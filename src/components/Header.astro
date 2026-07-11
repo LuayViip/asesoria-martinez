@@ -1,0 +1,172 @@
+---
+// Sticky site header: brand, location note, primary nav
+---
+
+<header class="site-header">
+  <div class="site-header__bar">
+    <a href="/" class="site-header__brand">Asesoría Martínez</a>
+
+    <nav aria-label="Navegación principal" class="site-header__nav site-header__nav--desktop">
+      <ul>
+        <li><a href="/#servicios">servicios</a></li>
+        <li><a href="/#nosotros">nosotros</a></li>
+        <li><a href="/#contacto">contacto</a></li>
+      </ul>
+    </nav>
+
+    <details class="site-header__nav-wrap">
+      <summary class="site-header__summary" aria-label="Abrir menú de navegación">
+        <span class="site-header__burger" aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="Navegación principal" class="site-header__nav">
+        <ul>
+          <li><a href="/#servicios">servicios</a></li>
+          <li><a href="/#nosotros">nosotros</a></li>
+          <li><a href="/#contacto">contacto</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const navWrap = document.querySelector<HTMLDetailsElement>('.site-header__nav-wrap');
+  navWrap?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navWrap.open = false;
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--color-base);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .site-header__bar {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .site-header__brand {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--color-ink);
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .site-header__nav--desktop {
+    display: none;
+  }
+
+  .site-header__summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .site-header__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-header__burger {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--color-ink);
+  }
+
+  .site-header__burger::before,
+  .site-header__burger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    background: var(--color-ink);
+  }
+
+  .site-header__burger::before {
+    top: -6px;
+  }
+
+  .site-header__burger::after {
+    top: 6px;
+  }
+
+  .site-header__nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+  }
+
+  .site-header__nav a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: lowercase;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .site-header__nav a:hover {
+    color: var(--color-green);
+  }
+
+  @media (max-width: 767px) {
+    .site-header__bar {
+      position: relative;
+      padding: 16px 20px;
+    }
+
+    .site-header__brand {
+      margin-right: 16px;
+    }
+
+    .site-header__nav-wrap {
+      display: block;
+      margin-left: auto;
+    }
+
+    .site-header__nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--color-base);
+      border-bottom: 1px solid var(--color-hairline);
+      padding: 16px 20px;
+    }
+
+    .site-header__nav ul {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .site-header__nav--desktop {
+      display: block;
+    }
+
+    .site-header__nav-wrap {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalSection from '../components/LegalSection.astro';
+import { LEGAL_CONTACT_EMAIL } from '../lib/constants';
+---
+
+<LegalLayout
+  title="Política de Privacidad — Asesoría Martínez"
+  description="Política de privacidad del proyecto de demostración Asesoría Martínez: no se recogen, almacenan ni procesan datos personales."
+  path="/politica-privacidad"
+  pageTitle="Política de Privacidad"
+  intro="Este sitio es una demo de diseño y desarrollo. Esta página explica, con transparencia, qué ocurre (y qué no ocurre) con sus datos."
+>
+  <LegalSection index="a.1" label="resumen" heading="Resumen">
+    <p>
+      Este sitio no recoge, almacena ni procesa datos personales de ningún visitante. No hay base de
+      datos, no hay servidor de backend y no se conserva ningún dato introducido en esta página.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.2" label="formulario" heading="Formulario de Contacto">
+    <p>
+      El formulario de la sección de contacto es una demostración visual. No está conectado a ningún
+      sistema de envío ni almacenamiento: los datos que se escriban en él no se transmiten ni se guardan
+      en ningún lugar.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.3" label="cookies" heading="Cookies y Analítica">
+    <p>
+      Este sitio no utiliza cookies de ningún tipo ni herramientas de analítica o seguimiento. Las
+      tipografías están alojadas en el propio dominio, por lo que tampoco se realizan peticiones a
+      terceros al cargar la página.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.4" label="derechos" heading="Sus Derechos">
+    <p>
+      Al no recopilarse ningún dato, no existe información suya que rectificar, eliminar o exportar. Si
+      aun así tiene alguna duda sobre este proyecto, puede escribir a
+      <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>.
+    </p>
+  </LegalSection>
+</LegalLayout>

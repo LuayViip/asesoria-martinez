@@ -1,0 +1,97 @@
+---
+// Site footer: legal links + demo disclaimer
+import { DEVELOPER_URL, DEVELOPER_NAME } from '../lib/constants';
+---
+
+<footer class="site-footer">
+  <hr class="hairline" />
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <p class="site-footer__copy">© <span class="num">2025</span> Asesoría Martínez</p>
+      <nav aria-label="Enlaces legales" class="site-footer__legal">
+        <ul>
+          <li><a href="/aviso-legal">aviso legal</a></li>
+          <li><a href="/politica-privacidad">privacidad</a></li>
+          <li><a href="/politica-cookies">cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__disclaimer">
+      proyecto de demostración — diseño y desarrollo por <a href={DEVELOPER_URL}>{DEVELOPER_NAME}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .site-footer__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer__copy {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  .site-footer__legal ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+  }
+
+  .site-footer__legal a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: lowercase;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  .site-footer__legal a:hover {
+    color: var(--color-ink);
+  }
+
+  .site-footer__disclaimer {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-muted);
+  }
+
+  .site-footer__disclaimer a {
+    color: var(--color-muted);
+    text-decoration: underline;
+  }
+
+  .site-footer__disclaimer a:hover {
+    color: var(--color-green);
+  }
+
+  @media (max-width: 767px) {
+    .site-footer__inner {
+      padding: 20px;
+    }
+
+    .site-footer__row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+</style>

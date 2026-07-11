@@ -1,0 +1,126 @@
+---
+// Section 03 — trayectoria: count-up stats strip
+import SectionMarker from './SectionMarker.astro';
+import StatusPill from './StatusPill.astro';
+
+const stats = [
+  { value: 15, suffix: '', label: 'años de ejercicio' },
+  { value: 300, suffix: '+', label: 'clientes activos' },
+  { value: 24, suffix: 'h', label: 'tiempo de respuesta' },
+];
+---
+
+<section id="trayectoria" class="trayectoria section-grid" aria-labelledby="trayectoria-heading">
+  <aside class="trayectoria__aside">
+    <SectionMarker index="03" label="trayectoria" id="trayectoria-heading" />
+  </aside>
+
+  <div class="trayectoria__content" data-reveal>
+    <p class="trayectoria__intro">Los números también hablan de nosotros.</p>
+
+    <div class="trayectoria__strip">
+      {stats.map((stat) => (
+        <div class="trayectoria__stat">
+          <p class="trayectoria__value num">
+            <span data-counter={stat.value}>{stat.value}</span>{stat.suffix && <span class="trayectoria__suffix">{stat.suffix}</span>}
+          </p>
+          <p class="trayectoria__label">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+
+    <StatusPill text="verificado — en ejercicio desde 2010" />
+  </div>
+</section>
+
+<style>
+  .trayectoria {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .trayectoria__aside {
+    padding: 40px 24px 40px 40px;
+  }
+
+  .trayectoria__content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .trayectoria__intro {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--color-ink);
+    max-width: 640px;
+  }
+
+  .trayectoria__strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--color-hairline);
+    border-bottom: 1px solid var(--color-hairline);
+    padding: 48px 0;
+  }
+
+  .trayectoria__stat {
+    padding: 0 32px;
+    border-left: 1px solid var(--color-hairline);
+  }
+
+  .trayectoria__stat:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .trayectoria__value {
+    margin: 0;
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-green);
+  }
+
+  .trayectoria__suffix {
+    color: var(--color-green);
+  }
+
+  .trayectoria__label {
+    margin: 16px 0 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 767px) {
+    .trayectoria__aside {
+      padding: 32px 20px 0;
+    }
+
+    .trayectoria__content {
+      padding: 32px 20px;
+      gap: 32px;
+    }
+
+    .trayectoria__strip {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 32px 0;
+    }
+
+    .trayectoria__stat {
+      padding: 0;
+      border-left: none;
+    }
+
+    .trayectoria__value {
+      font-size: 48px;
+    }
+  }
+</style>

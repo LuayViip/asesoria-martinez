@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Servicios from '../components/Servicios.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { SITE_URL, SITE_NAME, CONTACT_PHONE, CONTACT_EMAIL } from '../lib/constants';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE_NAME,
+  description: 'Asesoría fiscal, laboral y contable para autónomos y pymes en Madrid.',
+  url: SITE_URL,
+  telephone: CONTACT_PHONE,
+  email: CONTACT_EMAIL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Calle de la Precisión, 42',
+    addressLocality: 'Madrid',
+    postalCode: '28001',
+    addressCountry: 'ES',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '18:00',
+  },
+  areaServed: 'Madrid',
+  foundingDate: '2010',
+  priceRange: '€€',
+};
+---
+
+<Base
+  title="Asesoría Martínez — Asesoría fiscal, laboral y contable en Madrid"
+  description="Asesoría fiscal, laboral y contable para autónomos y pymes en Madrid. 15 años de ejercicio, respuesta en 24h y las cuentas siempre claras."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <Servicios />
+    <Trayectoria />
+    <Nosotros />
+    <Contacto />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+
+  <script>
+    import '../scripts/countup.js';
+  </script>
+</Base>

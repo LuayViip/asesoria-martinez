@@ -1,0 +1,44 @@
+---
+// Left-margin folio label; doubles as the section's real heading
+interface Props {
+  index: string;
+  label: string;
+  level?: 'h2' | 'p';
+  id?: string;
+  sticky?: boolean;
+}
+const { index, label, level = 'h2', id, sticky = true } = Astro.props;
+const Tag = level;
+---
+
+<Tag class="section-marker" class:list={{ 'section-marker--sticky': sticky }} id={id}>
+  <span class="section-marker__prefix" aria-hidden="true">§ {index} —</span> {label}
+</Tag>
+
+<style>
+  .section-marker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+    color: var(--color-muted);
+  }
+
+  .section-marker--sticky {
+    position: sticky;
+    top: var(--marker-sticky-top);
+  }
+
+  .section-marker__prefix {
+    color: var(--color-green);
+  }
+
+  @media (max-width: 767px) {
+    .section-marker--sticky {
+      position: static;
+      top: auto;
+    }
+  }
+</style>

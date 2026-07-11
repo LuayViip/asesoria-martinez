@@ -1,0 +1,10 @@
+export const SITE_URL = 'https://martinez.luay.dev';
+export const SITE_NAME = 'Asesoría Martínez';
+export const DEVELOPER_URL = 'https://luay.dev';
+export const DEVELOPER_NAME = 'luay';
+export const WHATSAPP_URL = 'https://wa.me/34600000000';
+export const CONTACT_PHONE = '+34 912 345 678';
+export const CONTACT_PHONE_HREF = 'tel:+34912345678';
+export const CONTACT_EMAIL = 'hola@asesoriamartinez.es';
+export const LEGAL_CONTACT_EMAIL = 'hola@luay.dev';
+export const OG_IMAGE = '/og-image.png';

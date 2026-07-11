@@ -1,0 +1,61 @@
+---
+// Section 04 — nosotros: single editorial paragraph
+import SectionMarker from './SectionMarker.astro';
+---
+
+<section id="nosotros" class="nosotros section-grid" aria-labelledby="nosotros-heading">
+  <aside class="nosotros__aside">
+    <SectionMarker index="04" label="nosotros" id="nosotros-heading" />
+  </aside>
+
+  <div class="nosotros__content">
+    <p class="nosotros__paragraph">
+      Entendemos que detrás de cada balance hay una historia y un proyecto de vida.
+      No somos solo un despacho, somos el socio estratégico que le permite centrarse
+      en lo que realmente importa mientras nosotros nos ocupamos de la arquitectura
+      legal y financiera de su negocio. Conocemos a cada cliente por su nombre, y su
+      negocio, de memoria.
+    </p>
+    <p class="nosotros__signature">— el equipo de Asesoría Martínez</p>
+  </div>
+</section>
+
+<style>
+  .nosotros {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .nosotros__aside {
+    padding: 40px 24px 40px 40px;
+  }
+
+  .nosotros__content {
+    padding: 40px;
+  }
+
+  .nosotros__paragraph {
+    margin: 0;
+    max-width: 680px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+
+  .nosotros__signature {
+    margin: 40px 0 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 767px) {
+    .nosotros__aside {
+      padding: 32px 20px 0;
+    }
+
+    .nosotros__content {
+      padding: 32px 20px;
+    }
+  }
+</style>

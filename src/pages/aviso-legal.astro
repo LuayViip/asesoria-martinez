@@ -1,0 +1,52 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalSection from '../components/LegalSection.astro';
+import { DEVELOPER_URL, DEVELOPER_NAME, LEGAL_CONTACT_EMAIL } from '../lib/constants';
+---
+
+<LegalLayout
+  title="Aviso Legal — Asesoría Martínez"
+  description="Aviso legal del proyecto de demostración Asesoría Martínez: naturaleza del sitio, finalidad y titularidad del proyecto."
+  path="/aviso-legal"
+  pageTitle="Aviso Legal"
+  intro="Este documento explica, de forma honesta y directa, qué es este sitio, para qué sirve y quién lo ha creado."
+>
+  <LegalSection index="a.1" label="naturaleza" heading="Naturaleza de este sitio">
+    <p>
+      Asesoría Martínez es un proyecto de demostración (demo/portfolio) creado por {DEVELOPER_NAME}.
+      La empresa, sus datos y su actividad son ficticios. Cualquier parecido con una asesoría real,
+      viva o extinta, es pura coincidencia.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.2" label="finalidad" heading="Finalidad">
+    <p>
+      El único propósito de este sitio es mostrar capacidades de diseño y desarrollo web. No presta
+      servicios fiscales, laborales ni contables reales, y ningún formulario de esta página gestiona
+      consultas de clientes verdaderos.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.3" label="titularidad" heading="Titularidad">
+    <p>
+      Este proyecto pertenece a {DEVELOPER_NAME}. Para cualquier consulta sobre el sitio, puede
+      escribir a <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>. Al tratarse de
+      una demo, no se hacen constar CIF/NIF ni domicilio social, por no corresponder a una entidad real.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.4" label="propiedad" heading="Propiedad Intelectual">
+    <p>
+      El diseño, el código fuente y los textos de este sitio son obra de {DEVELOPER_NAME}. Puede
+      consultarse el trabajo, pero no se autoriza su reproducción como si fuera un proyecto comercial
+      propio sin permiso.
+    </p>
+  </LegalSection>
+
+  <LegalSection index="a.5" label="enlaces" heading="Enlaces y Responsabilidad">
+    <p>
+      Este sitio puede enlazar a <a href={DEVELOPER_URL}>{DEVELOPER_URL}</a>, el portfolio de su autor.
+      {DEVELOPER_NAME} no se hace responsable del contenido de sitios externos ajenos a este dominio.
+    </p>
+  </LegalSection>
+</LegalLayout>
